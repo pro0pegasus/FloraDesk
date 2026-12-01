@@ -1,13 +1,500 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="fr">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>floradesk</title>
+
+    <title>FloraDesk | Ma pépinière est toujours sous contrôle</title>
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="/src/style.css" />
+
+    <!-- Font Awesome -->
+    <script
+      src="https://kit.fontawesome.com/e91b5e6bd8.js"
+      crossorigin="anonymous"
+    ></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
   </head>
+
   <body>
-    <div id="app"></div>
-    <script type="module" src="/src/main.js"></script>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+      <div class="brand">
+        <img
+          src="/src/assets/FloraDesk_Logo.png"
+          alt="Logo FloraDesk"
+        />
+        <p>Pépinière | Gestion et Météo</p>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Navigation principale">
+
+        <a href="#dashboard" class="nav-link active">
+          <i class="fa-solid fa-house"></i>
+          <span>Tableau de bord</span>
+        </a>
+
+        <a href="#inventory" class="nav-link">
+          <i class="fa-solid fa-seedling"></i>
+          <span>Inventaire</span>
+        </a>
+
+        <a href="#weather" class="nav-link">
+          <i class="fa-solid fa-cloud-sun"></i>
+          <span>Météo</span>
+        </a>
+
+        <a href="#settings" class="nav-link">
+          <i class="fa-solid fa-gear"></i>
+          <span>Paramètres</span>
+        </a>
+
+      </nav>
+
+      <div class="sidebar-footer">
+        <i class="fa-solid fa-leaf"></i>
+        <p>FloraDesk © 2026</p>
+        <small>Gestion intelligente de votre pépinière</small>
+      </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content" id="dashboard">
+
+      <!-- TOP HEADER -->
+      <header class="top-header">
+
+        <div class="welcome">
+          <p class="greeting">Bienvenue sur FloraDesk 👋</p>
+          <h1>Tableau de bord</h1>
+          <p class="subtitle">
+            Voici un aperçu de votre pépinière aujourd'hui.
+          </p>
+        </div>
+
+        <div class="header-date">
+          <i class="fa-regular fa-calendar"></i>
+          <span>30 Novembre 2026</span>
+        </div>
+
+      </header>
+
+      <!-- KPI SECTION -->
+      <section class="kpi-grid" aria-label="Indicateurs de l'inventaire">
+
+        <article class="kpi-card">
+
+          <div class="kpi-icon green-icon">
+            <i class="fa-solid fa-leaf"></i>
+          </div>
+
+          <p>Références</p>
+          <h2 id="total-references">24</h2>
+          <small>Plantes différentes</small>
+
+        </article>
+
+        <article class="kpi-card">
+
+          <div class="kpi-icon blue-icon">
+            <i class="fa-solid fa-boxes-stacked"></i>
+          </div>
+
+          <p>Unités en stock</p>
+          <h2 id="total-quantity">386</h2>
+          <small>Unités disponibles</small>
+
+        </article>
+
+        <article class="kpi-card">
+
+          <div class="kpi-icon purple-icon">
+            <i class="fa-solid fa-wallet"></i>
+          </div>
+
+          <p>Valeur du stock</p>
+          <h2 id="total-value">8 450 DH</h2>
+          <small>Valeur totale estimée</small>
+
+        </article>
+
+        <article class="kpi-card">
+
+          <div class="kpi-icon orange-icon">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+          </div>
+
+          <p>Stock critique</p>
+          <h2 id="critical-stock">3</h2>
+          <small>Plantes à réapprovisionner</small>
+
+        </article>
+
+      </section>
+
+      <!-- WEATHER AND ALERTS -->
+      <section class="overview-grid">
+
+        <!-- WEATHER WIDGET -->
+        <article class="weather-card" id="weather">
+
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">CONDITIONS CLIMATIQUES</p>
+              <h2>Météo de la pépinière</h2>
+            </div>
+
+            <i class="fa-solid fa-cloud-sun weather-heading-icon"></i>
+          </div>
+
+          <div class="weather-location">
+            <i class="fa-solid fa-location-dot"></i>
+            <span id="weather-city">Agadir, Maroc</span>
+          </div>
+
+          <div class="weather-main">
+
+            <div>
+              <h3 id="temperature">23°</h3>
+              <p id="weather-description">Partiellement nuageux</p>
+            </div>
+
+            <i class="fa-solid fa-cloud-sun weather-icon"></i>
+
+          </div>
+
+          <div class="weather-details">
+
+            <div>
+              <i class="fa-solid fa-wind"></i>
+              <span>Vent</span>
+              <strong id="wind-speed">12 km/h</strong>
+            </div>
+
+            <div>
+              <i class="fa-solid fa-cloud-rain"></i>
+              <span>Précipitations</span>
+              <strong id="precipitation">10 %</strong>
+            </div>
+
+          </div>
+
+          <div class="watering-advice">
+            <i class="fa-solid fa-lightbulb"></i>
+            <p id="weather-advice">
+              Arrosage modéré conseillé aujourd'hui.
+            </p>
+          </div>
+
+          <div class="weather-search">
+            <input
+              type="text"
+              id="city-input"
+              placeholder="Rechercher une ville..."
+              aria-label="Rechercher une ville"
+            />
+
+            <button type="button" id="weather-search-btn" aria-label="Rechercher la météo">
+              <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+          </div>
+
+        </article>
+
+        <!-- CRITICAL STOCK -->
+        <article class="critical-card">
+
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">SURVEILLANCE DU STOCK</p>
+              <h2>Alertes de stock</h2>
+            </div>
+
+            <i class="fa-solid fa-bell alert-heading-icon"></i>
+          </div>
+
+          <div class="alert-message">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+            <div>
+              <strong>Attention !</strong>
+              <p>3 plantes ont un stock critique.</p>
+            </div>
+          </div>
+
+          <div class="critical-list">
+
+            <div class="critical-item">
+              <span>Menthe verte</span>
+              <strong>4 unités</strong>
+            </div>
+
+            <div class="critical-item">
+              <span>Lavande</span>
+              <strong>3 unités</strong>
+            </div>
+
+            <div class="critical-item">
+              <span>Aloe Vera</span>
+              <strong>2 unités</strong>
+            </div>
+
+          </div>
+
+          <a href="#inventory" class="view-alerts">
+            Voir l'inventaire
+            <i class="fa-solid fa-arrow-right"></i>
+          </a>
+
+        </article>
+
+      </section>
+
+      <!-- INVENTORY SECTION -->
+      <section class="inventory-section" id="inventory">
+
+        <div class="inventory-header">
+
+          <div>
+            <p class="eyebrow">GESTION DES PLANTES</p>
+            <h2>Inventaire des plantes</h2>
+            <p class="subtitle">
+              Consultez et gérez toutes vos références.
+            </p>
+          </div>
+
+          <button type="button" class="add-button" id="add-plant-btn">
+            <i class="fa-solid fa-plus"></i>
+            Ajouter une plante
+          </button>
+
+        </div>
+
+        <!-- SEARCH AND FILTERS -->
+        <div class="inventory-controls">
+
+          <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input
+              type="search"
+              id="plant-search"
+              placeholder="Rechercher une plante..."
+              aria-label="Rechercher par nom de plante"
+            />
+          </div>
+
+          <select id="category-filter" aria-label="Filtrer par catégorie">
+            <option value="all">Toutes les catégories</option>
+            <option value="interieur">Plante d'intérieur</option>
+            <option value="aromatique">Aromatique</option>
+            <option value="fruitier">Arbre fruitier</option>
+            <option value="succulente">Succulente</option>
+          </select>
+
+          <select id="sort-plants" aria-label="Trier les plantes">
+            <option value="default">Trier par</option>
+            <option value="name-asc">Nom (A-Z)</option>
+            <option value="name-desc">Nom (Z-A)</option>
+            <option value="price-asc">Prix croissant</option>
+            <option value="price-desc">Prix décroissant</option>
+            <option value="quantity-asc">Stock croissant</option>
+            <option value="quantity-desc">Stock décroissant</option>
+          </select>
+
+        </div>
+
+        <!-- PLANT CARDS -->
+        <div class="plants-grid" id="plants-container">
+
+          <!-- PLANT 1 -->
+          <article class="plant-card">
+
+            <div class="plant-image">
+              <img
+                src="/src/assets/plants/monstera.jpg"
+                alt="Monstera deliciosa"
+              />
+              <span class="stock-badge available">En stock</span>
+            </div>
+
+            <div class="plant-info">
+              <p class="plant-category">Plante d'intérieur</p>
+              <h3>Monstera deliciosa</h3>
+              <p class="scientific-name">Monstera deliciosa</p>
+
+              <div class="plant-details">
+                <span>Prix unitaire</span>
+                <strong>120 DH</strong>
+              </div>
+
+              <div class="plant-details">
+                <span>Quantité</span>
+                <strong>18 unités</strong>
+              </div>
+
+              <div class="plant-actions">
+                <button type="button" class="edit-button">
+                  <i class="fa-solid fa-pen"></i>
+                  Modifier
+                </button>
+
+                <button type="button" class="delete-button" aria-label="Supprimer Monstera">
+                  <i class="fa-solid fa-trash"></i>
+                </button>
+              </div>
+            </div>
+
+          </article>
+
+          <!-- PLANT 2 -->
+          <article class="plant-card">
+
+            <div class="plant-image">
+              <img
+                src="/src/assets/plants/ficus.jpg"
+                alt="Ficus elastica"
+              />
+              <span class="stock-badge available">En stock</span>
+            </div>
+
+            <div class="plant-info">
+              <p class="plant-category">Plante d'intérieur</p>
+              <h3>Ficus elastica</h3>
+              <p class="scientific-name">Ficus elastica</p>
+
+              <div class="plant-details">
+                <span>Prix unitaire</span>
+                <strong>90 DH</strong>
+              </div>
+
+              <div class="plant-details">
+                <span>Quantité</span>
+                <strong>12 unités</strong>
+              </div>
+
+              <div class="plant-actions">
+                <button type="button" class="edit-button">
+                  <i class="fa-solid fa-pen"></i>
+                  Modifier
+                </button>
+
+                <button type="button" class="delete-button" aria-label="Supprimer Ficus">
+                  <i class="fa-solid fa-trash"></i>
+                </button>
+              </div>
+            </div>
+
+          </article>
+
+          <!-- PLANT 3 -->
+          <article class="plant-card">
+
+            <div class="plant-image">
+              <img
+                src="/src/assets/plants/menthe.jpg"
+                alt="Menthe verte"
+              />
+              <span class="stock-badge critical">Stock critique</span>
+            </div>
+
+            <div class="plant-info">
+              <p class="plant-category">Aromatique</p>
+              <h3>Menthe verte</h3>
+              <p class="scientific-name">Mentha spicata</p>
+
+              <div class="plant-details">
+                <span>Prix unitaire</span>
+                <strong>15 DH</strong>
+              </div>
+
+              <div class="plant-details">
+                <span>Quantité</span>
+                <strong>4 unités</strong>
+              </div>
+
+              <div class="plant-actions">
+                <button type="button" class="edit-button">
+                  <i class="fa-solid fa-pen"></i>
+                  Modifier
+                </button>
+
+                <button type="button" class="delete-button" aria-label="Supprimer Menthe verte">
+                  <i class="fa-solid fa-trash"></i>
+                </button>
+              </div>
+            </div>
+
+          </article>
+
+          <!-- PLANT 4 -->
+          <article class="plant-card">
+
+            <div class="plant-image">
+              <img
+                src="/src/assets/plants/sansevieria.jpg"
+                alt="Sansevieria"
+              />
+              <span class="stock-badge available">En stock</span>
+            </div>
+
+            <div class="plant-info">
+              <p class="plant-category">Succulente</p>
+              <h3>Sansevieria</h3>
+              <p class="scientific-name">Dracaena trifasciata</p>
+
+              <div class="plant-details">
+                <span>Prix unitaire</span>
+                <strong>75 DH</strong>
+              </div>
+
+              <div class="plant-details">
+                <span>Quantité</span>
+                <strong>25 unités</strong>
+              </div>
+
+              <div class="plant-actions">
+                <button type="button" class="edit-button">
+                  <i class="fa-solid fa-pen"></i>
+                  Modifier
+                </button>
+
+                <button type="button" class="delete-button" aria-label="Supprimer Sansevieria">
+                  <i class="fa-solid fa-trash"></i>
+                </button>
+              </div>
+            </div>
+
+          </article>
+
+        </div>
+
+        <!-- EMPTY STATE -->
+        <div class="empty-state" id="empty-state" hidden>
+          <i class="fa-solid fa-seedling"></i>
+          <h3>Aucune plante trouvée</h3>
+          <p>Essayez de modifier votre recherche ou vos filtres.</p>
+        </div>
+
+      </section>
+
+      <!-- FOOTER -->
+      <footer class="main-footer">
+        <p>© 2026 FloraDesk — Gestion intelligente de votre pépinière.</p>
+      </footer>
+
+    </main>
+
+    <script type="module" src="/src/main.js" defer></script>
+
   </body>
 </html>
