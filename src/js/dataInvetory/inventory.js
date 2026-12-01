@@ -1,6 +1,10 @@
 export async function loadData(){
     try{
+<<<<<<< HEAD
         const res = await fetch('/data/plants.json');
+=======
+        const res = await fetch('../../../data/plants.json');
+>>>>>>> develop
 
         if(!res.ok){
             if(res.status == 404){
