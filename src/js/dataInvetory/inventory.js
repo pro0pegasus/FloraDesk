@@ -1,6 +1,6 @@
 export async function loadData(){
     try{
-        const res = await fetch('../data/plants.json');
+        const res = await fetch('../../../data/plants.json');
 
         if(!res.ok){
             if(res.status == 404){
@@ -17,7 +17,8 @@ export async function loadData(){
             ...item,
             id: crypto.randomUUID()
         }))
-        
+
+        console.log(editedData)        
         return editedData;
 
     } catch(error){
