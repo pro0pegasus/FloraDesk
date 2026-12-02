@@ -1,3 +1,5 @@
+import { savePlants } from "../services/storageService.js";
+
 export async function loadData(){
     try{
         const res = await fetch('/data/plants.json');
@@ -18,7 +20,8 @@ export async function loadData(){
             id: crypto.randomUUID()
         }))
 
-        console.log(editedData)        
+        console.log(editedData)
+        savePlants('plants', editedData);        
         return editedData;
 
     } catch(error){
