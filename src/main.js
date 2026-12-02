@@ -1,8 +1,10 @@
 import { loadData } from "./js/dataInvetory/inventory.js";
 import { renderPlantCard } from "./js/components/plantCard.js";
+import { savePlants, getSavedPlants } from "./js/services/storageService.js";
 
-async function app(){
-  const plantsData = await loadData();
+function app(){
+  loadData()
+  const plantsData = getSavedPlants('plants');
   
   renderPlantCard(plantsData);
 }
