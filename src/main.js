@@ -6,6 +6,7 @@ async function app(){
   await loadData()
   const plantsData = getSavedPlants('plants');
   
+  
   renderPlantCard(plantsData);
 }
 
