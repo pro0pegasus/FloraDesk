@@ -1,4 +1,3 @@
-// grab containers of dialog and cards
 import { dialogForm } from "../components/plantForm.js";
 import { getSavedPlants, savePlants } from "../services/storageService.js";
 
@@ -8,12 +7,20 @@ const addPlantEL = document.getElementById('add-plant-btn');
 
 
 export function addPlant(){
-
     const dialog = dialogForm();
+
     addPlantEL.addEventListener('click', ()=>{
-        dialogContainer.appendChild(dialog)
+
+        dialogContainer.appendChild(dialog);
         dialog.showModal();
+
+        document.querySelector('.btn-annuler').addEventListener('click', () => {
+            dialog.close();
+            dialog.remove();
+        });
+
     })
+
 
     dialog.addEventListener('submit', (e)=>{
 
@@ -53,13 +60,11 @@ export function editPlant(){
         const clickedCard = editButton.closest('.plant-card')
 
         const cardId = clickedCard.dataset.id;
-        console.log(cardId)
 
         const currentplants = getSavedPlants('plants');
         const plantToEdit = currentplants.find(element =>{
             return element.id === cardId
         })
-        console.log(plantToEdit)
 
         const dialog = dialogForm();
         dialogContainer.appendChild(dialog)
@@ -76,6 +81,11 @@ export function editPlant(){
         }
 
         dialog.showModal();
+
+        document.querySelector('.btn-annuler').addEventListener('click', () => {
+            dialog.close();
+            dialog.remove();
+        });
 
         dialog.addEventListener('submit', (e)=>{
 
@@ -136,18 +146,10 @@ export function deletePlant(){
         const plantToDeleteIndex = currentplants.findIndex(element =>{
             return element.id === cardId
         })
-        currentplants.splice(plantToDeleteIndex, 1);
-        console.log(plantToDeleteIndex, currentplants)
-        
-        
-        // console.log(plantToDelete)
-        
+        currentplants.splice(plantToDeleteIndex, 1);        
 
         savePlants('plants', currentplants);
 
-
         window.location.reload();
-
-        
     })
 }

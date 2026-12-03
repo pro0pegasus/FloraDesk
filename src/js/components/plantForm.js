@@ -7,7 +7,7 @@ export function dialogForm(){
 
     dialog.innerHTML = `
         <form class="form-container">
-            <h3>Ajouter ou Editer une plante</h3>
+            <h3>AJOUTER OU EDITER UNE PLANTE : </h3>
            <div class="plants-input">
 
             <label for="category">Categorie: </label>
@@ -16,7 +16,7 @@ export function dialogForm(){
                 id="category"
                 name="category"
                 placeholder = "Aromatique"
-                required
+                
             />
 
             <label for="name">Nom de plante : </label>
@@ -25,7 +25,7 @@ export function dialogForm(){
                 id="name"
                 name="name"
                 placeholder="Menthe Verte"
-                required
+                
             />
 
             <label for="price">Prix: </label>
@@ -34,7 +34,7 @@ export function dialogForm(){
                 id="price"
                 name="price"
                 placeholder = "21.50"
-                required
+                
             />
 
             <label for="quantity">Qantité: </label>
@@ -43,7 +43,7 @@ export function dialogForm(){
                 id="quantity"
                 name="quantity"
                 placeholder = "25"
-                required
+                
             />
 
             <label for="scientificName">Nom scientifique: </label>
@@ -52,7 +52,7 @@ export function dialogForm(){
                 id="scientificName"
                 name="scientificName"
                 placeholder = "Aromatique"
-                required
+                
             />
 
             <label for="image">Image: </label>
@@ -61,7 +61,7 @@ export function dialogForm(){
                 id="image"
                 name="image"
                 placeholder = "https://images.unsplash.com/photo-146332072628"
-                required
+                
             />
 
             <label for="watering">Irrigation: </label>
@@ -70,7 +70,7 @@ export function dialogForm(){
                 id="watering"
                 name="watering"
                 placeholder = "Fréquent"
-                required
+                
             />
 
             <label for="exposition">Exposition: </label>
@@ -79,12 +79,12 @@ export function dialogForm(){
                 id="exposition"
                 name="exposition"
                 placeholder = "Mi-ombre"
-                required
+                
             />
 
             <div class="buttons">
                 <button class="btn-ajouter" type="submit">Valider</button>
-                <button class="btn-annuler" id="cancelBtn" type="submit">Annuler</button>
+                <button class="btn-annuler" id="cancelBtn" type="button">Annuler</button>
             </div>
 
         </div>
