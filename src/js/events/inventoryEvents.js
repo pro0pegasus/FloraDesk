@@ -88,7 +88,6 @@ export function editPlant(){
         });
 
         dialog.addEventListener('submit', (e)=>{
-
         e.preventDefault()
 
         const formData = new FormData(e.target);
@@ -101,7 +100,7 @@ export function editPlant(){
         }
        
         const updatePlants = currentplants.map(element =>{
-            if (String(element.id) === String(cardId)){
+            if (element.id === cardId){
                 return {
                     ...element,
                     name: plant.name,
