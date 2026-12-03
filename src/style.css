@@ -775,6 +775,83 @@ body {
   font-size: 11px;
 }
 
+/* DIALOG & FORM */
+.dialog-container{
+  margin: auto;
+  width: 900px;
+  padding: 24px;
+  color: var(--primary-light);
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 
+    0 20px  25px -5px rgb(0 0 0 / 0.1),
+    0 8px 10px -6px rgb(0 0 0 / 0.1);
+}
+
+.plants-input{
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 300px;
+}
+
+.form-container label{
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.form-container input{
+  flex: 1;
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+  background-color: var(--bg-main);
+  border-radius: 8px;
+  outline: none;
+  font-family: inherit;
+}
+
+.form-container .buttons{
+  display: flex;
+  flex-direction: row;
+  justify-content: end;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.buttons .btn-ajouter{
+  background-color: var(--primary-light);
+}
+
+.buttons .btn-annuler{
+  background-color: red;
+}
+
+.buttons .btn-ajouter,
+.buttons .btn-annuler{
+  color: var(--bg-card);
+  font-family: inherit;
+  font-size: 14px;
+  padding: 12px 24px;
+  font-weight: 600;
+  border: none;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.buttons .btn-ajouter:hover{
+  background-color: var(--primary-light);
+  transform: translateY(-1px);
+}
+
+.buttons .btn-annuler:hover{
+  background-color: rgb(243, 0, 0);
+  transform: translateY(-1px);
+}
+
 /* ========================================
    12. TABLET RESPONSIVE
 ======================================== */
