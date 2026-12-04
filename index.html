@@ -148,71 +148,74 @@
 
         <!-- WEATHER WIDGET -->
         <article class="weather-card" id="weather">
+          <div class="spinner" id="spinner-loader"></div>
 
-          <div class="section-heading">
-            <div>
-              <p class="eyebrow">CONDITIONS CLIMATIQUES</p>
-              <h2>Météo de la pépinière</h2>
+          <div id="weather-data" hidden>
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">CONDITIONS CLIMATIQUES</p>
+                <h2>Météo de la pépinière</h2>
+              </div>
+
+              <!-- <div id="wather-icon">
+                <i class="fa-solid fa-cloud-sun weather-heading-icon"></i>
+              </div> -->
+
             </div>
 
-            <!-- <div id="wather-icon">
-              <i class="fa-solid fa-cloud-sun weather-heading-icon"></i>
-            </div> -->
-
-          </div>
-
-          <div class="weather-location">
-            <i class="fa-solid fa-location-dot"></i>
-            <span id="weather-city"></span>
-          </div>
-
-          <div class="weather-main">
-
-            <div>
-              <h3 id="temperature"></h3>
-              <p id="weather-description"></p>
+            <div class="weather-location">
+              <i class="fa-solid fa-location-dot"></i>
+              <span id="weather-city"></span>
             </div>
 
-            <div id="wather-icon">
-               <i class="fa-solid fa-cloud-sun weather-icon"></i>
+            <div class="weather-main">
+
+              <div>
+                <h3 id="temperature"></h3>
+                <p id="weather-description"></p>
+              </div>
+
+              <div id="wather-icon">
+                <i class="fa-solid fa-cloud-sun weather-icon"></i>
+              </div>
+
             </div>
 
-          </div>
+            <div class="weather-details">
 
-          <div class="weather-details">
+              <div>
+                <i class="fa-solid fa-wind"></i>
+                <span>Vent</span>
+                <strong id="wind-speed"></strong>
+              </div>
 
-            <div>
-              <i class="fa-solid fa-wind"></i>
-              <span>Vent</span>
-              <strong id="wind-speed"></strong>
+              <div>
+                <i class="fa-solid fa-cloud-rain"></i>
+                <span>Précipitations</span>
+                <strong id="precipitation"></strong>
+              </div>
+
             </div>
 
-            <div>
-              <i class="fa-solid fa-cloud-rain"></i>
-              <span>Précipitations</span>
-              <strong id="precipitation"></strong>
+            <div class="watering-advice">
+              <i class="fa-solid fa-lightbulb"></i>
+              <p id="weather-advice">
+                Arrosage modéré conseillé aujourd'hui.
+              </p>
             </div>
 
-          </div>
+            <div class="weather-search">
+              <input
+                type="text"
+                id="city-input"
+                placeholder="Rechercher une ville..."
+                aria-label="Rechercher une ville"
+              />
 
-          <div class="watering-advice">
-            <i class="fa-solid fa-lightbulb"></i>
-            <p id="weather-advice">
-              Arrosage modéré conseillé aujourd'hui.
-            </p>
-          </div>
-
-          <div class="weather-search">
-            <input
-              type="text"
-              id="city-input"
-              placeholder="Rechercher une ville..."
-              aria-label="Rechercher une ville"
-            />
-
-            <button type="button" id="weather-search-btn" aria-label="Rechercher la météo">
-              <i class="fa-solid fa-magnifying-glass"></i>
-            </button>
+              <button type="button" id="weather-search-btn" aria-label="Rechercher la météo">
+                <i class="fa-solid fa-magnifying-glass"></i>
+              </button>
+            </div>
           </div>
 
         </article>
