@@ -858,6 +858,28 @@ body {
   transform: translateY(-1px);
 }
 
+.spinner {
+  margin-top: 80px; 
+  margin-left: auto;
+  margin-right: auto;
+  width: 100px;
+  height: 100px;
+  border-radius: 9999px;
+  border: 12px solid var(--primary-light);
+  border-top-color: var(--primary);
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
 /* ========================================
    12. TABLET RESPONSIVE
 ======================================== */
