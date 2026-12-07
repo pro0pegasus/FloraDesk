@@ -1,7 +1,5 @@
 
-/* ========================================
-   1. RESET & VARIABLES
-======================================== */
+  /* 1. RESET AND VARIABLES */
 
 * {
   box-sizing: border-box;
@@ -52,9 +50,7 @@ body {
   font-size: 14px;
 }
 
-/* ========================================
-   2. SIDEBAR
-======================================== */
+  /* 2. SIDEBAR */
 
 .sidebar {
   width: 250px;
@@ -143,9 +139,7 @@ body {
   font-size: 10px;
 }
 
-/* ========================================
-   3. MAIN CONTENT
-======================================== */
+  /* 3. MAIN CONTENT */
 
 .main-content {
   flex: 1;
@@ -196,9 +190,8 @@ body {
   white-space: nowrap;
 }
 
-/* ========================================
-   4. KPI CARDS
-======================================== */
+
+  /* 4. KPI CARDS */
 
 .kpi-grid {
   display: grid;
@@ -266,9 +259,9 @@ body {
   color: var(--text-secondary);
 }
 
-/* ========================================
-   5. WEATHER
-======================================== */
+
+  /* 5. WEATHER */
+
 
 .overview-weather {
   margin-bottom: 35px;
@@ -424,9 +417,7 @@ body {
   cursor: pointer;
 }
 
-/* ========================================
-   6. CRITICAL STOCK ALERT
-======================================== */
+  /* 6. CRITICAL STOCK ALERT */
 
 .alert-heading-icon {
   color: #D99A32;
@@ -495,9 +486,9 @@ body {
   color: var(--primary-light);
 }
 
-/* ========================================
-   7. INVENTORY HEADER
-======================================== */
+
+  /* 7. INVENTORY HEADER */
+
 
 .inventory-section {
   margin-top: 15px;
@@ -536,9 +527,9 @@ body {
   transform: translateY(-1px);
 }
 
-/* ========================================
-   8. SEARCH & FILTERS
-======================================== */
+
+  /* 8. SEARCH & FILTERS */
+
 
 .inventory-controls {
   display: grid;
@@ -589,9 +580,9 @@ body {
   border-color: var(--primary-light);
 }
 
-/* ========================================
-   9. PLANT CARDS
-======================================== */
+
+  /* 9. PLANT CARDS */
+
 
 .plants-grid {
   display: grid;
@@ -731,9 +722,9 @@ body {
   background: var(--danger);
 }
 
-/* ========================================
-   10. EMPTY STATE
-======================================== */
+
+  /* 10. EMPTY STATE */
+
 
 .empty-state {
   text-align: center;
@@ -760,9 +751,9 @@ body {
   font-size: 12px;
 }
 
-/* ========================================
-   11. FOOTER
-======================================== */
+
+  /* 11. FOOTER */
+
 
 .main-footer {
   border-top: 1px solid var(--border);
@@ -774,6 +765,7 @@ body {
 }
 
 /* DIALOG & FORM */
+
 .dialog-container{
   margin: auto;
   width: 900px;
@@ -857,6 +849,8 @@ body {
   transform: translateY(-1px);
 }
 
+/* WEATHER SPINNER */
+
 .spinner {
   margin-top: 80px; 
   margin-left: auto;
@@ -889,9 +883,8 @@ body {
   font-weight: 600;
 }
 
-/* ========================================
-   12. TABLET RESPONSIVE
-======================================== */
+
+  /* 12. TABLET RESPONSIVE */
 
 @media (max-width: 1100px) {
 
@@ -926,9 +919,9 @@ body {
   }
 }
 
-/* ========================================
-   13. MOBILE RESPONSIVE
-======================================== */
+
+  /* 13. MOBILE RESPONSIVE */
+
 
 @media (max-width: 767px) {
 
@@ -1135,9 +1128,9 @@ body {
   }
 }
 
-/* ========================================
-   14. SMALL MOBILE
-======================================== */
+
+  /* 14. SMALL MOBILE */
+
 
 @media (max-width: 380px) {
 
