@@ -9,6 +9,8 @@ export function errorComponent(res){
     }
     if(res.status == 500){
         h3.textContent = `Erreur, Serveur probleme`
+    } else {
+        h3.textContent = `Erreur, pas d'internet connection`
     }
     
     erreurPopup.appendChild(h3);
