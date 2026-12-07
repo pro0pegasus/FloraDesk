@@ -6,8 +6,6 @@ export function renderWeatherValues(meteoData, cityName = 'safi'){
     document.getElementById('precipitation').textContent = meteoData[0].current.precipitation*100 + ' %'
 
     getWeatherIcon(meteoData[0].current.weather_code)
-
-    console.log(meteoData[0].current.weather_code, meteoData[0].current.precipitation*100)
 }
 
 function getWeatherIcon(code) {

@@ -1,4 +1,4 @@
-const plantsContainer = document.getElementById('plants-container')
+const plantsContainer = document.getElementById('plants-container');
 
 export function renderPlantCard(plants){
     
@@ -13,7 +13,7 @@ export function renderPlantCard(plants){
                     src="${element.image}"
                     alt="${element.name}"
                 />
-                <span class="stock-badge available">En stock</span>
+                <span class="${element.quantity <= 5 ? 'stock-badge critical' : 'stock-badge available'}">${element.quantity <= 5 ? 'Stock critique': 'En stock'}</span>
                 </div>
 
                 <div class="plant-info">
