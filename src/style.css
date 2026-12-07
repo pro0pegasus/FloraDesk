@@ -267,13 +267,10 @@ body {
 }
 
 /* ========================================
-   5. WEATHER & ALERTS
+   5. WEATHER
 ======================================== */
 
-.overview-grid {
-  display: grid;
-  grid-template-columns: 1.4fr 1fr;
-  gap: 20px;
+.overview-weather {
   margin-bottom: 35px;
 }
 
@@ -284,6 +281,7 @@ body {
   border-radius: var(--radius);
   padding: 23px;
   box-shadow: var(--shadow);
+  position: relative;
 }
 
 .section-heading {
@@ -807,14 +805,15 @@ body {
   margin: 24px 0;
 }
 
-.form-container input{
+.form-container input,
+.form-container select{
   flex: 1;
   min-width: 0;
   padding: 10px;
   border: 1px solid var(--border);
   color: var(--text-primary);
   background-color: var(--bg-main);
-  border-radius: 8px;
+  border-radius: var(--radius);
   outline: none;
   font-family: inherit;
 }
@@ -843,7 +842,7 @@ body {
   padding: 12px 24px;
   font-weight: 600;
   border: none;
-  border-radius: 9px;
+  border-radius: var(--radius);
   cursor: pointer;
   transition: 0.2s ease;
 }
@@ -879,6 +878,16 @@ body {
   }
 }
 
+/* Erreur PopUp */
+.error-message{
+  padding: 14px 16px;
+  margin-bottom: 14px;
+  border: 1px solid #f0b8b8;
+  border-radius: var(--radius);
+  background-color: var(--danger);
+  color: #8a1c1c;
+  font-weight: 600;
+}
 
 /* ========================================
    12. TABLET RESPONSIVE
@@ -990,11 +999,6 @@ body {
 
   .welcome h1 {
     font-size: 23px;
-  }
-
-  .header-date {
-    font-size: 11px;
-    padding: 9px 12px;
   }
 
   .kpi-grid {
