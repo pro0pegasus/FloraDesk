@@ -81,7 +81,7 @@ floradesk/
 
 | Desktop (1440 px) | Tablette (768 px) | Mobile (375 px) |
 |---|---|---|
-| ![Desktop](/screenshots/desktop.png) | ![Tablette](/screenshots/tablet.png) | ![Mobile](/screenshots/mobile.png) |
+| ![Desktop](/public/screenshots/desktop.png) | ![Tablette](/public/screenshots/tablet.png) | ![Mobile](/public/screenshots/mobile.png) |
 
 ## Auteur
 
