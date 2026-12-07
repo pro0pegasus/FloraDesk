@@ -55,5 +55,3 @@ export async function requestCityWeather(city) {
     return [cityWeather,cityPosition];
 
 }
-
-// console.log(await requestCityWeather("safi"))
