@@ -18,7 +18,6 @@ export function dialogForm(){
                     <option value="Plante d'intérieur">Plante d'intérieur</option>
                     <option value="Plante ornementale">Plante ornementale</option>
                 </select>
-                <span class="error-text" id="category-error" aria-live="polite"></span>
 
                 <label for="name">Nom de plante : </label>
                 <input
