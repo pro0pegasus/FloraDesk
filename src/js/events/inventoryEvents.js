@@ -40,7 +40,7 @@ export function addPlant(){
             e.preventDefault()
 
             const plants = getSavedPlants('plants');
-            console.log(plants)
+
             const formData = new FormData(form);
             const plant = Object.fromEntries(formData.entries());
 

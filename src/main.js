@@ -18,7 +18,6 @@ async function app(){
     await loadData();
     
     const savedData = getSavedPlants('plants');
-    console.log(savedData)
       
     renderKpis(savedData);
     renderPlantCard(savedData);
