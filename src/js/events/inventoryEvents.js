@@ -1,50 +1,76 @@
 import { dialogForm } from "../components/plantForm.js";
 import { getSavedPlants, savePlants } from "../services/storageService.js";
+import { renderPlantCard } from "../components/plantCard.js";
+import { renderKpis } from "../components/kpis.js";
 
 const plantsContainer = document.getElementById('plants-container');
 const dialogContainer = document.getElementById('dialog-container');
 const addPlantEL = document.getElementById('add-plant-btn');
 
+function validateInput(plant){
+    if(!plant.category.trim() || !plant.name.trim() || !plant.name.trim() ||
+        !plant.scientificName.trim() || !plant.watering.trim()
+        || !plant.exposition.trim()){
+        return;
+    }
+    if(plant.quantity === null || plant.price === null || plant.price < 1 || plant.quantity < 1){
+        return;
+    }
+}
 
 export function addPlant(){
-    const dialog = dialogForm();
-
     addPlantEL.addEventListener('click', ()=>{
+
+        const dialog = dialogForm();
+        const form = dialog.querySelector('form');
 
         dialogContainer.appendChild(dialog);
         dialog.showModal();
 
         document.querySelector('.btn-annuler').addEventListener('click', () => {
             dialog.close();
-            dialog.remove();
         });
 
-    })
+        dialog.addEventListener('close', ()=>{
+            dialog.remove()
+        })
 
+        form.addEventListener('submit', (e)=>{
 
-    dialog.addEventListener('submit', (e)=>{
+            e.preventDefault()
 
-        e.preventDefault()
+            const plants = getSavedPlants('plants');
+            console.log(plants)
+            const formData = new FormData(form);
+            const plant = Object.fromEntries(formData.entries());
 
-        const formData = new FormData(e.target);
-        const plant = Object.fromEntries(formData.entries());
-        plant.id = crypto.randomUUID();
+            if(!plant.category.trim() || !plant.name.trim() || !plant.name.trim() ||
+                !plant.scientificName.trim() || !plant.watering.trim()
+                || !plant.exposition.trim()){
+                return;
+            }
 
-        if(!plant.category.trim() || !plant.name.trim() || !plant.name.trim() ||
-            !plant.scientificName.trim() || !plant.image.trim() || !plant.watering.trim()
-            || !plant.exposition.trim() || plant.quantity === null || plant.price === null){
-            return;
-        }
+            if(plant.quantity === null || plant.price === null || plant.price < 1 || plant.quantity < 1){
+                return;
+            }
 
-        
-        const plants = getSavedPlants('plants');
-        plants.unshift(plant);
-        savePlants('plants', plants)
+            plant.id = crypto.randomUUID();
+            plant.name = plant.name.trim();
+            plant.scientificName = plant.scientificName.trim();
+            plant.image = plant.image.trim();
+            plant.price = Number(plant.price);
+            plant.quantity = Number(plant.quantity);
+            
+            plants.unshift(plant);
+            savePlants('plants', plants)
 
-        dialog.close();
-        dialog.remove();
-        window.location.reload();
-    })
+            renderKpis(plants);
+            renderPlantCard(plants);
+
+            dialog.close();  
+        });
+
+    }); 
 
 }
 
@@ -66,65 +92,75 @@ export function editPlant(){
             return element.id === cardId
         })
 
-        const dialog = dialogForm();
-        dialogContainer.appendChild(dialog)
-
-        if (plantToEdit) {
-            const form = dialog.querySelector('form');
-            if (form) {
-                Object.keys(plantToEdit).forEach(key => {
-                    if (form.elements[key]) {
-                        form.elements[key].value = plantToEdit[key];
-                    }
-                });
-            }
+        if(!plantToEdit){
+            return;
         }
 
+        const dialog = dialogForm();
+        const form = dialog.querySelector('form');
+
+        // pré-remplissage du formulaire avec les valeurs de la plante
+        Object.keys(plantToEdit).forEach(key => {
+            if (form.elements[key]) {
+                form.elements[key].value = plantToEdit[key];
+            }
+        });
+
+        dialogContainer.appendChild(dialog)
         dialog.showModal();
 
         document.querySelector('.btn-annuler').addEventListener('click', () => {
             dialog.close();
+        });
+
+        dialog.addEventListener('close', () => {
             dialog.remove();
         });
 
-        dialog.addEventListener('submit', (e)=>{
-        e.preventDefault()
+        form.addEventListener('submit', (e)=>{
+            e.preventDefault()
 
-        const formData = new FormData(e.target);
-        const plant = Object.fromEntries(formData.entries());
+            const plants = getSavedPlants('plants');
 
-        if(!plant.category.trim() || !plant.name.trim() || !plant.name.trim() ||
-            !plant.scientificName.trim() || !plant.image.trim() || !plant.watering.trim()
-            || !plant.exposition.trim() || plant.quantity === null || plant.price === null){
-            return;
-        }
-       
-        const updatePlants = currentplants.map(element =>{
-            if (element.id === cardId){
-                return {
-                    ...element,
-                    name: plant.name,
-                    category: plant.category,
-                    price: Number(plant.price),
-                    quantity: Number(plant.quantity),
-                    scientificName: plant.scientificName,
-                    image: plant.image,
-                    watering: plant.watering,
-                    exposition: plant.exposition
-                }
-            } 
-            return element;
-        })
+            const formData = new FormData(form);
+            const plant = Object.fromEntries(formData.entries());
 
-        savePlants('plants', updatePlants);
+            if(!plant.category.trim() || !plant.name.trim() || !plant.name.trim() ||
+                !plant.scientificName.trim() || !plant.watering.trim()
+                || !plant.exposition.trim()){
+                return;
+            }
+            
+            if(plant.quantity === null || plant.price === null || plant.price < 1 || plant.quantity < 1){
+                return;
+            }
 
-        dialog.close();
-        dialog.remove();
+            const updatePlants = plants.map(element =>{
+                if (element.id === cardId){
+                    return {
+                        ...element,
+                        name: plant.name.trim(),
+                        category: plant.category,
+                        price: Number(plant.price),
+                        quantity: Number(plant.quantity),
+                        scientificName: plant.scientificName.trim(),
+                        image: plant.image.trim(),
+                        watering: plant.watering,
+                        exposition: plant.exposition
+                    }
+                } 
+                return element;
+            })
 
-        window.location.reload();
-    })
+            savePlants('plants', updatePlants);
+
+            renderKpis(updatePlants);
+            renderPlantCard(updatePlants);
+
+            dialog.close();
+        });
         
-    })
+    });
 }
 
 
@@ -145,10 +181,16 @@ export function deletePlant(){
         const plantToDeleteIndex = currentplants.findIndex(element =>{
             return element.id === cardId
         })
+
+        if(!confirm(`Supprimer « ${currentplants[plantToDeleteIndex].name} » de l'inventaire ?`)){
+            return;
+        }
+
         currentplants.splice(plantToDeleteIndex, 1);        
 
         savePlants('plants', currentplants);
 
-        window.location.reload();
+        renderKpis(currentplants);
+        renderPlantCard(currentplants);
     })
 }

@@ -83,11 +83,6 @@
           </p>
         </div>
 
-        <div class="header-date">
-          <i class="fa-regular fa-calendar"></i>
-          <span>30 Novembre 2026</span>
-        </div>
-
       </header>
 
       <!-- KPI SECTION -->
@@ -100,7 +95,7 @@
           </div>
 
           <p>Références</p>
-          <h2 id="total-references">24</h2>
+          <h2 id="total-references"></h2>
           <small>Plantes différentes</small>
 
         </article>
@@ -124,7 +119,7 @@
           </div>
 
           <p>Valeur du stock</p>
-          <h2 id="total-value">8 450 DH</h2>
+          <h2 id="total-value"></h2>
           <small>Valeur totale estimée</small>
 
         </article>
@@ -143,12 +138,13 @@
 
       </section>
 
-      <!-- WEATHER AND ALERTS -->
-      <section class="overview-grid">
+      <!-- WEATHER -->
+      <section class="overview-weather">
 
         <!-- WEATHER WIDGET -->
         <article class="weather-card" id="weather">
           <div class="spinner" id="spinner-loader"></div>
+          <div id="erreurPopup"></div>
 
           <div id="weather-data" hidden>
             <div class="section-heading">
@@ -217,52 +213,6 @@
               </button>
             </div>
           </div>
-
-        </article>
-
-        <!-- CRITICAL STOCK -->
-        <article class="critical-card">
-
-          <div class="section-heading">
-            <div>
-              <p class="eyebrow">SURVEILLANCE DU STOCK</p>
-              <h2>Alertes de stock</h2>
-            </div>
-
-            <i class="fa-solid fa-bell alert-heading-icon"></i>
-          </div>
-
-          <div class="alert-message">
-            <i class="fa-solid fa-triangle-exclamation"></i>
-            <div>
-              <strong>Attention !</strong>
-              <p>3 plantes ont un stock critique.</p>
-            </div>
-          </div>
-
-          <div class="critical-list">
-
-            <div class="critical-item">
-              <span>Menthe verte</span>
-              <strong>4 unités</strong>
-            </div>
-
-            <div class="critical-item">
-              <span>Lavande</span>
-              <strong>3 unités</strong>
-            </div>
-
-            <div class="critical-item">
-              <span>Aloe Vera</span>
-              <strong>2 unités</strong>
-            </div>
-
-          </div>
-
-          <a href="#inventory" class="view-alerts">
-            Voir l'inventaire
-            <i class="fa-solid fa-arrow-right"></i>
-          </a>
 
         </article>
 
