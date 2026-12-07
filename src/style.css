@@ -919,11 +919,9 @@ body {
   }
 }
 
-
   /* 13. MOBILE RESPONSIVE */
 
-
-@media (max-width: 767px) {
+@media (max-width: 768px) {
 
   body {
     flex-direction: column;
@@ -1132,7 +1130,7 @@ body {
   /* 14. SMALL MOBILE */
 
 
-@media (max-width: 380px) {
+@media (max-width: 375px) {
 
   .brand {
     flex-wrap: wrap;

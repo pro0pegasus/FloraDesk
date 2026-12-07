@@ -37,6 +37,9 @@ async function requestCityWeatherFromPosition(latitude, longitude) {
          
     } catch (error) {
         console.log(error);
+        if(error){
+            errorComponent(error);
+        }
     }
 
 }
